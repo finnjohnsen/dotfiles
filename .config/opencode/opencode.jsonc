@@ -71,6 +71,44 @@
                 }
             }
         },
+        "inkling": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "SGLang",
+            "options": {
+                "baseURL": "http://twister:8018/v1"
+            },
+            "models": {
+                "inkling-2-mini": {
+                    "name": "Inkling 2 Mini",
+                    "limit": {
+                        "context": 131072,
+                        "output": 32768
+                    },
+                    "modalities": {
+                        "input": ["text", "image"],
+                        "output": ["text"]
+                    },
+                    "attachment": true,
+                    "variants": {
+                        "xhigh": {
+                            "chat_template_kwargs": {"reasoning_effort": "xhigh"}
+                        },
+                        "high": {
+                            "chat_template_kwargs": {"reasoning_effort": "high"}
+                        },
+                        "medium": {
+                            "chat_template_kwargs": {"reasoning_effort": "medium"}
+                        },
+                        "low": {
+                            "chat_template_kwargs": {"reasoning_effort": "low"}
+                        },
+                        "none": {
+                            "chat_template_kwargs": {"reasoning_effort": "none"}
+                        }
+                    }
+                }
+            }
+        },
   },
   "tools": {
       "write": true,
@@ -102,14 +140,14 @@
             "type": "remote",
             "url": "https://api.z.ai/api/mcp/web_search_prime/mcp",
             "headers": {
-                "Authorization": "060200bfac7441a18237c391cbbe4641.zKmwDM6EZooQMO9m"
+                "Authorization": ""
             }
         },
         "z.ai-web-reader": {
             "type": "remote",
             "url": "https://api.z.ai/api/mcp/web_reader/mcp",
             "headers": {
-                "Authorization": "060200bfac7441a18237c391cbbe4641.zKmwDM6EZooQMO9m"
+                "Authorization": ""
             }
         }
   },

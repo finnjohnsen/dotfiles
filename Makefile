@@ -6,7 +6,7 @@ update:
 update-wsl:
 	cp .config/opencode/opencode.jsonc /mnt/c/Users/finn/.config/opencode/
 	cp -r .dsh /mnt/c/Users/finn/.dsh
-	cp -rf .config/* /mnt/c/Users/finn/.emacs.d
+	cp -rf .config/* /mnt/c/Users/finn/.config/
 
 purge:
 	stow -D .

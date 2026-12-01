@@ -87,10 +87,10 @@
     (setq mac-command-modifier 'meta)
     (setq mac-option-modifier nil)
     (message "Mac OS X")))
- ((string-match-p "WSL2\\'" operating-system-release)
+ ((string-match-p "WSL3\\'" operating-system-release)
   (progn
     (xclip-mode 0) ; Gets rid of error because of missing powershell. 
-    (message "WSL2")))
+    (message "WSL3")))
  ((string-equal system-type "gnu/linux") ; linux
   (progn
     (xclip-mode 1)

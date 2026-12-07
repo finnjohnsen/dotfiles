@@ -4,17 +4,20 @@
                          ("melpa" . "https://melpa.org/packages/")))
 
 (package-initialize)
-
-(unless (file-exists-p "~/.emacs.d/elpa/archives/melpa")
+(unless package-archive-contents
   (package-refresh-contents))
 
-(when (not (package-installed-p 'xclip)) (package-install 'xclip))
-(when (not (package-installed-p 'clipetty)) (package-install 'clipetty))
-(when (not (package-installed-p 'magit)) (package-install 'magit))
-(when (not (package-installed-p 'yaml-mode)) (package-install 'yaml-mode))
-(when (not (package-installed-p 'clojure-mode)) (package-install 'clojure-mode))
-(when (not (package-installed-p 'org)) (package-install 'org))
-(when (not (package-installed-p 'simple-httpd)) (package-install 'simple-httpd))
+(defvar my-packages '(magit yaml-mode org simple-httpd nord-theme))
+
+(let ((refreshed nil))
+  (dolist (pkg my-packages)
+    (unless (package-installed-p pkg)
+      (unless refreshed
+        (package-refresh-contents)
+        (setq refreshed t))
+      (package-install pkg))))
+
+(load-theme 'nord t)
 
 (if (fboundp 'tool-bar-mode) (tool-bar-mode -1))
 (if (fboundp 'scroll-bar-mode) (scroll-bar-mode -1))
@@ -51,22 +54,6 @@
       (magit-status "./")
       (delete-other-windows)))
 
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(custom-safe-themes
-   '("b23f3067e27a9940a563f1fb3bf455aabd0450cb02c3fa4ad43f75a583311216"
-     default))
- '(package-selected-packages nil))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
-
 (xterm-mouse-mode)
 
 ; Keybinds
@@ -95,13 +82,6 @@
   (progn
     (xclip-mode 1)
     (message "Linux"))))
-
-(use-package nordic-night-theme
-  :ensure t
-  :config
-  (load-theme 'nordic-night t))
-
-(mapc 'load (file-expand-wildcards "~/.emacs.d/package-configs/*.el"))
 
 
 
